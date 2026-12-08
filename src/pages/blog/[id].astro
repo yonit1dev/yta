@@ -51,8 +51,7 @@ const articleSchema = {
 >
   <a class="article-back" href="/blog">← All writing</a>
   <article>
-    <header class="article-header" data-reveal="1">
-      <span class="eyebrow">Essay</span>
+    <header class="article-header">
       <h1>{post.data.title}</h1>
       <p>{post.data.description}</p>
       <div class="meta">
@@ -62,7 +61,7 @@ const articleSchema = {
         </ul>
       </div>
     </header>
-    <div class="prose section" data-reveal="2">
+    <div class="prose section">
       <Content />
     </div>
   </article>
