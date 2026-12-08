@@ -29,13 +29,12 @@ const blogSchema = {
   canonicalPath="/blog"
   structuredData={blogSchema}
 >
-  <header class="page-heading" data-reveal="1">
-    <span class="eyebrow">Writing</span>
-    <h1>Notes from the work.</h1>
+  <header class="page-heading">
+    <h1>Writing</h1>
     <p>Architecture, product design, education, finance, and the practical details that decide whether software works in the real world.</p>
   </header>
 
-  <section class="post-list" aria-label="Published articles" data-reveal="2">
+  <section class="post-list" aria-label="Published articles">
     {
       posts.map((post) => (
         <a class="post-row" href={`/blog/${post.id}`}>

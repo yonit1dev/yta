@@ -3,8 +3,8 @@ import { site } from "@/data/site";
 
 const pathname = Astro.url.pathname;
 const links = [
-  { href: "/", label: "Work" },
-  { href: "/blog", label: "Writing" },
+  { href: "/#work", label: "Work", isActive: pathname === "/" },
+  { href: "/blog", label: "Writing", isActive: pathname.startsWith("/blog") },
 ];
 ---
 
@@ -15,14 +15,11 @@ const links = [
   <nav aria-label="Primary navigation">
     <ul>
       {
-        links.map(({ href, label }) => {
-          const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
-          return (
-            <li>
-              <a href={href} aria-current={isActive ? "page" : undefined}>{label}</a>
-            </li>
-          );
-        })
+        links.map(({ href, label, isActive }) => (
+          <li>
+            <a href={href} aria-current={isActive ? "page" : undefined}>{label}</a>
+          </li>
+        ))
       }
       <li>
         <button
